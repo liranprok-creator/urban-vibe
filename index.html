@@ -3,394 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f6f3">
-<title>URBAN VIBE — New Perspective</title>
+<meta name="theme-color" content="#e9e5de">
+<title>ATELIER / URBAN — New Rules of Streetwear</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.unsplash.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
- --ink:#171717;--muted:#858585;--line:#e9e8e5;
- --cream:#f5f3ef;--white:#fff;--gold:#b89b73;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:white}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-img{display:block;width:100%;object-fit:cover}
-.announcement{background:#171717;color:white;text-align:center;padding:10px;font-size:9px;letter-spacing:2px}
-header{height:75px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
-.logo{font:600 27px Oswald;letter-spacing:2px}
-.logo span{font-weight:400}
-nav{display:flex;gap:32px}
-nav a{font-size:10px;letter-spacing:1.5px;font-weight:700;transition:.25s}
-nav a:hover{color:var(--gold)}
-.actions{display:flex;gap:20px;align-items:center}
-.icon{background:none;border:0;font-size:17px;position:relative}
-.count{position:absolute;right:-9px;top:-9px;background:#171717;color:white;border-radius:50%;width:17px;height:17px;font-size:9px;display:grid;place-items:center}
-.menu-btn{display:none}
-.hero{height:78vh;min-height:580px;max-height:850px;background:linear-gradient(90deg,#0009,#0001),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=2000') center 45%/cover;display:flex;align-items:center;padding:8%;color:white}
-.hero-content{max-width:600px;animation:appear .9s ease}
-.kicker{font-size:10px;letter-spacing:4px}
-.hero h1{font:600 clamp(70px,10vw,130px)/.9 Oswald;margin:24px 0}
-.hero p{font-size:13px;color:#eee;margin-bottom:30px}
-.btn{display:inline-flex;justify-content:center;align-items:center;padding:16px 25px;background:#171717;color:white;border:1px solid #171717;font-size:10px;font-weight:700;letter-spacing:1.5px;transition:background .25s,color .25s,transform .25s}
-.btn:hover{background:transparent;color:#171717;transform:translateY(-2px)}
-.hero .btn{background:white;color:#171717;border-color:white}
-.hero .btn:hover{background:transparent;color:white}
-.section{padding:85px 6%}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}
-.section-head h2{font:500 44px Oswald}
-.section-head p{font-size:10px;color:var(--muted);letter-spacing:1px}
-.toolbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:28px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{padding:11px 16px;border:1px solid #ddd;background:white;font-size:9px;letter-spacing:1px;transition:.2s}
-.filter.active,.filter:hover{background:#171717;color:white;border-color:#171717}
-.search,.sort{padding:11px 13px;border:1px solid #ddd;background:white;font-size:11px;outline:none}
-.search{width:180px}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 15px}
-.product{min-width:0;animation:appear .45s ease}
-.photo{position:relative;aspect-ratio:3/4;background:#f1f0ed;overflow:hidden;cursor:pointer}
-.photo img{height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.product:hover .photo img{transform:scale(1.055)}
-.tag{position:absolute;top:13px;left:13px;background:white;padding:7px 10px;font-size:8px;letter-spacing:1px}
-.heart{position:absolute;right:12px;top:12px;width:35px;height:35px;border:0;border-radius:50%;background:white;font-size:18px}
-.heart.selected{color:#b64a4a}
-.quick{position:absolute;bottom:12px;left:12px;right:12px;padding:14px;background:white;border:0;font-size:9px;letter-spacing:1.5px;font-weight:700;opacity:0;transform:translateY(8px);transition:.25s}
-.product:hover .quick{opacity:1;transform:none}
-.product-info{padding:15px 2px}
-.product-info h3{font-size:12px;font-weight:600}
-.category{font-size:10px;color:var(--muted);margin:7px 0}
-.price{font-size:12px;font-weight:700}
-.swatches{display:flex;gap:6px;margin-top:10px}
-.swatch{width:12px;height:12px;border:1px solid #ccc;border-radius:50%}
-.editorial{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
-.editorial-image{min-height:520px;background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200') center/cover}
-.editorial-copy{display:flex;flex-direction:column;justify-content:center;padding:12%}
-.editorial-copy h2{font:500 clamp(42px,5vw,70px)/1.04 Oswald;margin:20px 0}
-.editorial-copy p{font-size:12px;line-height:1.9;color:#777;margin-bottom:25px}
-.editorial-copy .btn{width:max-content}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:45px 6%;border-bottom:1px solid var(--line);text-align:center}
-.benefits strong{font-size:11px;letter-spacing:1px}
-.benefits p{font-size:10px;color:#888;margin-top:8px}
-.newsletter{background:var(--cream);padding:75px 20px;text-align:center}
-.newsletter h2{font:500 40px Oswald;margin:13px}
-.newsletter p{font-size:11px;color:#777}
-.newsletter form{display:flex;max-width:430px;margin:25px auto}
-.newsletter input{flex:1;min-width:0;padding:15px;border:1px solid #ddd;outline:none}
-.newsletter button{padding:0 20px;background:#171717;color:white;border:0;font-size:9px;letter-spacing:1px}
-footer{background:#171717;color:white;padding:55px 6% 25px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
-.footer-grid h4{font-size:10px;letter-spacing:2px;margin-bottom:18px}
-.footer-grid p,.footer-grid a{display:block;color:#aaa;font-size:11px;line-height:2.2}
-.footer-bottom{border-top:1px solid #444;margin-top:40px;padding-top:20px;font-size:9px;color:#888}
-.overlay{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;visibility:hidden;transition:.3s}
-.overlay.show{opacity:1;visibility:visible}
-.drawer{position:fixed;right:0;top:0;width:min(440px,100%);height:100dvh;background:white;z-index:41;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding:25px}
-.drawer.show{transform:none}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}
-.drawer-head h2{font:500 25px Oswald}
-.close{background:none;border:0;font-size:26px}
-.shipping-progress{padding:17px 0;border-bottom:1px solid var(--line);font-size:10px;color:#666}
-.progress{height:4px;background:#eee;margin-top:10px}
-.progress span{display:block;height:100%;background:#171717;transition:.3s;width:0}
-.cart-items{overflow:auto;flex:1}
-.cart-item{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}
-.cart-item img{width:85px;height:110px}
-.cart-item h4{font-size:11px;margin:4px 0 7px}
-.cart-item p{font-size:10px;color:#777}
-.qty{display:flex;align-items:center;gap:12px;margin-top:12px}
-.qty button{width:25px;height:25px;background:white;border:1px solid #ddd}
-.remove{border:0;background:none;text-decoration:underline;font-size:9px;margin-top:10px}
-.cart-bottom{border-top:1px solid var(--line);padding-top:15px}
-.promo{display:flex;gap:8px;margin-bottom:14px}
-.promo input{flex:1;min-width:0;padding:11px;border:1px solid #ddd;font-size:11px}
-.promo button{padding:0 15px;background:#eee;border:0;font-size:9px}
-.total-line{display:flex;justify-content:space-between;font-size:12px;margin:8px 0}
-.total-line.grand{font-size:15px;font-weight:700;padding-top:12px;border-top:1px solid #eee}
-.checkout{width:100%;padding:17px;background:#171717;color:white;border:0;font-size:10px;letter-spacing:2px;margin-top:14px}
-.empty{text-align:center;color:#888;font-size:12px;padding:45px 10px}
-.modal-wrap{position:fixed;inset:0;z-index:50;background:#0009;display:none;align-items:center;justify-content:center;padding:15px}
-.modal-wrap.show{display:flex}
-.modal{background:white;width:min(850px,100%);max-height:92vh;overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1fr}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f3f2ef;align-content:start}
-.gallery img{aspect-ratio:3/4;height:100%;object-fit:cover}
-.modal-copy{padding:42px 30px}
-.modal-copy h2{font:500 30px Oswald;margin:12px 0}
-.modal-copy p{font-size:11px;color:#777;line-height:1.9}
-.modal-price{font-size:17px;font-weight:700;margin:20px 0}
-.option-title{font-size:10px;font-weight:700;margin:20px 0 10px}
-.sizes{display:flex;gap:7px;flex-wrap:wrap}
-.size{border:1px solid #ddd;background:white;padding:10px 14px;font-size:10px}
-.size.active{background:#171717;color:white}
-.colors{display:flex;gap:9px}
-.color-choice{width:23px;height:23px;border-radius:50%;border:2px solid white;outline:1px solid #ccc}
-.color-choice.active{outline:2px solid #171717}
-.modal-add{width:100%;margin-top:24px}
-.modal-close{position:absolute;right:12px;top:8px;background:white;border:0;font-size:25px;z-index:2}
-.checkout-page{display:none;position:fixed;inset:0;z-index:55;background:#fff;overflow:auto;padding:30px max(6%,calc((100% - 950px)/2))}
-.checkout-page.show{display:block;animation:appear .3s}
-.checkout-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}
-.checkout-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px;margin-top:35px}
-.checkout-page h2{font:500 29px Oswald;margin:22px 0}
-.checkout-page h3{font-size:12px;margin:20px 0}
-.field{width:100%;padding:14px;border:1px solid #ddd;margin-bottom:12px;font-size:11px;outline:none}
-.field:focus{border-color:#171717}
-.checkout-summary{background:var(--cream);padding:25px;height:max-content}
-.checkout-summary p{font-size:11px;color:#777;margin:13px 0}
-.checkout-submit{width:100%;margin-top:20px}
-.back{border:0;background:none;text-decoration:underline;font-size:11px}
-.toast{position:fixed;z-index:70;bottom:25px;left:50%;transform:translate(-50%,15px);background:#171717;color:white;padding:14px 22px;font-size:11px;opacity:0;transition:.25s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:850px){
- header{height:65px;padding:0 5%}
- nav{display:none;position:absolute;top:65px;left:0;right:0;background:white;padding:25px;flex-direction:column;border-bottom:1px solid #ddd}
- nav.open{display:flex}
- .menu-btn{display:block}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}
- .quick{opacity:1;transform:none}
- .hero{min-height:540px;height:70vh}
- .section{padding:60px 5%}
- .editorial{grid-template-columns:1fr}
- .editorial-image{min-height:350px}
- .editorial-copy{padding:55px 8%}
- .checkout-grid{grid-template-columns:1fr;gap:15px}
-}
-@media(max-width:500px){
- .logo{font-size:22px}.actions{gap:13px}
- .section-head h2{font-size:34px}
- .search{width:140px}
- .benefits{grid-template-columns:1fr;gap:25px}
- .footer-grid{grid-template-columns:1fr 1fr}
- .footer-grid>div:first-child{grid-column:1/-1}
- .modal{grid-template-columns:1fr}
- .gallery img{max-height:280px}
- .modal-copy{padding:25px}
- .hero h1{font-size:70px}
- .checkout-page{padding:20px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--ink:#171714;--paper:#e9e5de;--cream:#f5f2ec;--muted:#77766f;--line:#d4d0c8;--acid:#d8f36a;--red:#d94d38;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{display:block;width:100%;object-fit:cover}::selection{background:var(--acid);color:var(--ink)}
+.topline{height:30px;background:var(--ink);color:#eee;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+header{height:76px;padding:0 5.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);position:sticky;top:0;z-index:20;border-bottom:1px solid #cfcac1}
+.brand{font:700 25px "Space Grotesk";letter-spacing:-1.8px}.brand i{font-style:normal;color:var(--red)}
+nav{display:flex;gap:30px}nav a{font-size:10px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}nav a:hover{color:var(--red)}
+.head-actions{display:flex;align-items:center;gap:17px}.head-actions button{border:0;background:none;font-size:11px;letter-spacing:1px}.bag{border:1px solid var(--ink)!important;padding:11px 15px!important}.bag b{background:var(--acid);border-radius:50%;padding:3px 6px;margin-left:5px}.menu{display:none}
+.hero{min-height:690px;height:calc(100vh - 106px);max-height:900px;display:grid;grid-template-columns:1fr 1fr;background:var(--cream);overflow:hidden}
+.hero-copy{padding:9% 8% 8% 11%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.eyebrow{font-size:9px;letter-spacing:3px;font-weight:700;text-transform:uppercase}.hero h1{font:700 clamp(76px,10vw,145px)/.82 Oswald;letter-spacing:-4px;margin:28px 0 22px;text-transform:uppercase}.hero h1 span{color:var(--red);display:block}.hero-copy p{max-width:340px;color:#68665f;font-size:13px;line-height:1.8}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:25px;width:max-content;padding:17px 21px;background:var(--ink);color:white;font-size:10px;letter-spacing:1.4px;font-weight:700;text-transform:uppercase;border:1px solid var(--ink);transition:.25s;margin-top:22px}.cta:hover{background:var(--acid);color:var(--ink);transform:translateY(-3px)}
+.hero-art{position:relative;min-height:500px;background:#b4afa5}.hero-art img{height:100%;position:absolute;inset:0;object-position:center 35%;filter:saturate(.75)}
+.hero-stamp{position:absolute;bottom:8%;left:-35px;background:var(--acid);width:115px;height:115px;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 13px/1.1 "Space Grotesk";transform:rotate(-12deg);border:1px solid var(--ink)}
+.hero-number{position:absolute;right:25px;top:22px;color:white;font:500 12px "Space Grotesk";writing-mode:vertical-rl;letter-spacing:2px}
+.ticker{background:var(--acid);overflow:hidden;white-space:nowrap;padding:14px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}.ticker-track{display:inline-block;animation:marquee 28s linear infinite;font:600 14px "Space Grotesk";letter-spacing:2px}.ticker-track span{padding:0 35px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:95px 5.5%}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.section-top h2{font:600 clamp(38px,5vw,65px)/.95 Oswald;text-transform:uppercase;margin:12px 0 0;letter-spacing:-1px}.section-top p{font-size:10px;color:var(--muted);letter-spacing:1px}
+.shop-tools{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:25px 0;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid #bcb8af;background:transparent;padding:10px 14px;font-size:9px;letter-spacing:1px;text-transform:uppercase;transition:.2s}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.tools-right{display:flex;gap:8px}.search,.sort{background:transparent;border:1px solid #bcb8af;padding:11px 13px;font-size:10px;min-width:145px;outline:none}.search{min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:35px 13px}.product{min-width:0;animation:rise .5s both}.product:nth-child(4n+2){animation-delay:.06s}.product:nth-child(4n+3){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.product-photo{aspect-ratio: .78;position:relative;overflow:hidden;background:#d8d4cc;cursor:pointer}.product-photo img{height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.88)}.product:hover .product-photo img{transform:scale(1.055)}
+.product-label{position:absolute;left:12px;top:12px;background:var(--acid);padding:7px 9px;font-size:8px;letter-spacing:1px;font-weight:700}.heart{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f8f7f2;font-size:17px}.heart.on{color:var(--red)}
+.quick{position:absolute;bottom:12px;left:12px;right:12px;background:var(--cream);border:0;padding:14px;font-size:9px;letter-spacing:1.5px;font-weight:700;opacity:0;transform:translateY(8px);transition:.25s}.product:hover .quick{opacity:1;transform:none}
+.product-meta{display:flex;justify-content:space-between;gap:8px;padding-top:12px}.product-meta h3{font-size:11px;font-weight:600;margin:0}.product-meta small{display:block;color:var(--muted);font-size:9px;margin-top:6px}.product-price{font-size:11px;font-weight:700;white-space:nowrap}.dots{display:flex;gap:5px;margin-top:10px}.dot{width:11px;height:11px;border-radius:50%;border:1px solid #aaa}
+.collection-band{display:grid;grid-template-columns:1.05fr .95fr;background:var(--ink);color:white;min-height:550px}.collection-photo{position:relative;min-height:450px}.collection-photo img{height:100%;position:absolute;inset:0;filter:grayscale(.25)}.collection-copy{padding:10%;display:flex;flex-direction:column;justify-content:center}.collection-copy .eyebrow{color:var(--acid)}.collection-copy h2{font:600 clamp(48px,6vw,82px)/.9 Oswald;text-transform:uppercase;margin:23px 0}.collection-copy p{font-size:12px;color:#c1beb8;line-height:1.9;max-width:350px}.collection-copy .cta{background:var(--acid);color:var(--ink);border-color:var(--acid)}.collection-copy .cta:hover{background:white;border-color:white}
+.category-section{padding:80px 5.5%}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category-card{height:420px;position:relative;overflow:hidden;background:#aaa;color:white}.category-card img{height:100%;transition:transform .8s;filter:brightness(.78)}.category-card:hover img{transform:scale(1.05)}.category-card div{position:absolute;left:22px;bottom:23px}.category-card h3{font:500 35px Oswald;text-transform:uppercase;margin:0 0 8px}.category-card span{font-size:9px;letter-spacing:2px}
+.statement{padding:100px 8%;text-align:center;background:var(--acid)}.statement .eyebrow{margin-bottom:20px}.statement h2{font:600 clamp(40px,7vw,90px)/.95 Oswald;letter-spacing:-1px;text-transform:uppercase;max-width:1000px;margin:auto}.statement p{font-size:11px;margin:24px auto 0;max-width:440px;line-height:1.8}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:40px 6%;border-bottom:1px solid var(--line);background:var(--cream)}.benefits div{border-right:1px solid var(--line);padding:0 20px}.benefits div:last-child{border:0}.benefits b{font-size:10px;letter-spacing:1px}.benefits p{font-size:10px;color:var(--muted);margin-top:8px}
+.newsletter{padding:75px 20px;text-align:center;background:#d8d3ca}.newsletter h2{font:600 48px Oswald;text-transform:uppercase;margin:12px}.newsletter p{font-size:11px;color:#666}.newsletter form{display:flex;max-width:430px;margin:25px auto}.newsletter input{flex:1;min-width:0;padding:15px;background:transparent;border:1px solid #aaa;outline:none}.newsletter button{border:0;background:var(--ink);color:white;padding:0 20px;font-size:9px;letter-spacing:1px}
+footer{background:var(--ink);color:white;padding:55px 6% 25px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.footer-grid h4{font-size:10px;letter-spacing:2px;margin-bottom:18px}.footer-grid p,.footer-grid a{display:block;color:#aaa;font-size:11px;line-height:2.2}.footer-bottom{border-top:1px solid #444;margin-top:40px;padding-top:20px;font-size:9px;color:#888}
+.shade{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;visibility:hidden;transition:.3s}.shade.show{opacity:1;visibility:visible}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(440px,100%);background:var(--cream);z-index:41;padding:25px;display:flex;flex-direction:column;transform:translateX(105%);transition:.35s cubic-bezier(.2,.7,.2,1)}.drawer.show{transform:none}.drawer-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}.drawer-head h2{font:500 27px Oswald}.close{border:0;background:none;font-size:25px}.cart-list{overflow:auto;flex:1}.cart-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-item img{width:82px;height:105px}.cart-item h4{font-size:11px;margin:5px 0}.cart-item p{font-size:10px;color:var(--muted)}.qty{display:flex;gap:10px;align-items:center;margin-top:10px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:white}.remove{border:0;background:none;text-decoration:underline;font-size:9px;margin-top:8px}.cart-foot{border-top:1px solid var(--line);padding-top:15px}.promo{display:flex;gap:8px;margin-bottom:13px}.promo input{flex:1;min-width:0;padding:11px;border:1px solid var(--line);background:transparent}.promo button{border:0;background:var(--ink);color:white;padding:0 15px;font-size:9px}.total-row{display:flex;justify-content:space-between;font-size:11px;margin:8px 0}.total-row.final{font-size:15px;font-weight:700;border-top:1px solid var(--line);padding-top:13px}.checkout{width:100%;padding:16px;background:var(--ink);color:white;border:0;font-size:10px;letter-spacing:1.5px;margin-top:13px}
+.modal-bg{position:fixed;inset:0;z-index:50;background:#000a;display:none;align-items:center;justify-content:center;padding:15px}.modal-bg.show{display:flex}.modal{position:relative;background:var(--cream);width:min(900px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr}.modal-gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#d8d4cc}.modal-gallery img{height:100%;min-height:440px}.modal-copy{padding:45px 32px}.modal-copy h2{font:500 35px Oswald;text-transform:uppercase;margin:12px 0}.modal-copy p{font-size:11px;color:var(--muted);line-height:1.9}.modal-price{font-weight:700;margin:20px 0}.option-title{font-size:9px;font-weight:700;letter-spacing:1px;margin:20px 0 10px}.sizes,.colors{display:flex;gap:7px;flex-wrap:wrap}.size{border:1px solid #ccc;background:transparent;padding:10px 14px;font-size:10px}.size.active{background:var(--ink);color:white}.color{width:22px;height:22px;border:2px solid white;border-radius:50%;outline:1px solid #aaa}.color.active{outline:2px solid var(--ink)}.modal-close{position:absolute;right:12px;top:8px;z-index:2;background:white;border:0;font-size:25px}.modal-add{width:100%}.toast{position:fixed;z-index:70;bottom:25px;left:50%;transform:translate(-50%,15px);background:var(--ink);color:white;padding:14px 22px;font-size:11px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.hero{min-height:590px}.hero-copy{padding-left:7%}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.category-card{height:330px}}
+@media(max-width:650px){header{height:65px;padding:0 5%}.menu{display:block}.brand{font-size:22px}nav{display:none;position:absolute;top:65px;left:0;right:0;background:var(--paper);padding:25px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.hero{height:auto;min-height:0;grid-template-columns:1fr}.hero-copy{padding:75px 8% 55px}.hero h1{font-size:90px}.hero-art{min-height:430px}.hero-stamp{left:20px;top:-55px;bottom:auto;width:95px;height:95px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 10px}.section{padding:65px 5%}.section-top h2{font-size:42px}.quick{opacity:1;transform:none}.category-grid{grid-template-columns:1fr 1fr}.category-card{height:270px}.category-card:last-child{display:none}.collection-band{grid-template-columns:1fr}.collection-photo{min-height:350px}.collection-copy{padding:60px 8%}.benefits{grid-template-columns:1fr;gap:20px}.benefits div{border:0;border-bottom:1px solid var(--line);padding:0 0 15px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.modal{grid-template-columns:1fr}.modal-gallery img{min-height:260px}.modal-copy{padding:25px}.tools-right{width:100%}.search{flex:1;min-width:0}.head-actions{gap:10px}.head-actions button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER ₪399 · NEW COLLECTION</div>
+<div class="topline">Independent streetwear · New season / 2026 · Free shipping over ₪399</div>
 <header>
-<button class="icon menu-btn" id="menu">☰</button>
-<a class="logo" href="#">URBAN<span>VIBE.</span></a>
-<nav id="nav"><a href="#shop">SHOP</a><a href="#collections">COLLECTIONS</a><a href="#story">OUR STORY</a></nav>
-<div class="actions">
-<button class="icon" id="searchBtn" aria-label="Search">⌕</button>
-<button class="icon" id="wishlistBtn" aria-label="Wishlist">♡</button>
-<button class="icon" id="bagBtn">BAG <span class="count" id="count">0</span></button>
-</div>
+<button class="menu" id="menu">☰</button>
+<a class="brand" href="#">ATELIER<i>/</i>URBAN</a>
+<nav id="nav"><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#story">Our world</a></nav>
+<div class="head-actions"><button id="wishTop">♡ SAVED</button><button class="bag" id="bagBtn">BAG <b id="count">0</b></button></div>
 </header>
-
-<section class="hero"><div class="hero-content">
-<div class="kicker">THE NEW STANDARD · 2026</div>
-<h1>DEFINE<br>YOUR<br>STYLE.</h1>
-<p>Designed for the ones who move differently.</p>
-<a class="btn" href="#shop">DISCOVER THE COLLECTION →</a>
-</div></section>
-
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">Drop 04 — The city uniform</div><h1>MAKE<br>YOUR <span>MOVE.</span></h1><p>Not made to blend in. A new collection of considered essentials, oversized silhouettes and everyday statements.</p><a class="cta" href="#shop">Explore the drop <span>↗</span></a></div>
+<div class="hero-art"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200" onerror="this.src='https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200'" alt="Urban fashion editorial"><div class="hero-number">COLLECTION Nº 04 / 2026</div><div class="hero-stamp">OWN<br>YOUR<br>SPACE</div></div>
+</section>
+<div class="ticker"><div class="ticker-track"><span>NO RULES / JUST YOURS ✳</span><span>BUILT FOR THE EVERYDAY ✳</span><span>NEW DROP / NEW ENERGY ✳</span><span>NO RULES / JUST YOURS ✳</span><span>BUILT FOR THE EVERYDAY ✳</span><span>NEW DROP / NEW ENERGY ✳</span></div></div>
 <section class="section" id="shop">
-<div class="section-head"><div><p>CURATED FOR EVERYDAY</p><h2>THE COLLECTION</h2></div><p id="results">12 PRODUCTS</p></div>
-<div class="toolbar">
-<div class="filters">
-<button class="filter active" data-cat="All">ALL</button>
-<button class="filter" data-cat="T-Shirts">TEES</button>
-<button class="filter" data-cat="Hoodies">HOODIES</button>
-<button class="filter" data-cat="Jackets">JACKETS</button>
-<button class="filter" data-cat="Pants">PANTS</button>
-<button class="filter" data-cat="Sneakers">SNEAKERS</button>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<input class="search" id="search" placeholder="Search collection...">
-<select class="sort" id="sort"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="az">Name: A–Z</option></select>
-</div></div>
-<div class="products" id="products"></div>
+<div class="section-top"><div><div class="eyebrow">The pieces worth keeping</div><h2>SHOP THE DROP.</h2></div><p id="results">24 PIECES</p></div>
+<div class="shop-tools"><div class="filters" id="filters"></div><div class="tools-right"><input class="search" id="search" placeholder="Search pieces..."><select class="sort" id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A–Z</option></select></div></div>
+<div class="grid" id="products"></div>
 </section>
-
-<section class="editorial" id="collections">
-<div class="editorial-image"></div>
-<div class="editorial-copy"><div class="kicker">A DIFFERENT PERSPECTIVE</div><h2>LESS NOISE.<br>MORE STYLE.</h2><p>Thoughtful essentials. Timeless silhouettes. A new perspective on everyday streetwear.</p><a class="btn" href="#shop">EXPLORE THE COLLECTION →</a></div>
-</section>
-<section class="benefits">
-<div><strong>01 — FREE SHIPPING</strong><p>On orders over ₪399</p></div>
-<div><strong>02 — EASY RETURNS</strong><p>Demo store return information</p></div>
-<div><strong>03 — SECURE EXPERIENCE</strong><p>Simple shopping experience</p></div>
-</section>
-<section class="newsletter" id="story">
-<div class="kicker">BE PART OF THE MOVEMENT</div><h2>STAY IN THE LOOP.</h2><p>Discover new drops, collections and inspiration.</p>
-<form id="newsletter"><input type="email" placeholder="Your email address" required><button>SUBSCRIBE →</button></form>
-</section>
-<footer><div class="footer-grid">
-<div><a class="logo" href="#">URBAN<span>VIBE.</span></a><p>Modern essentials for a generation that creates its own direction.</p></div>
-<div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a><a href="#story">Our story</a></div>
-<div><h4>INFORMATION</h4><a href="#story">About us</a><a href="mailto:hello@urbanvibe.example">Contact</a></div>
-</div><div class="footer-bottom">© 2026 URBAN VIBE. CONCEPT STORE.</div></footer>
-
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer">
-<div class="drawer-head"><h2>YOUR BAG</h2><button class="close" id="close">×</button></div>
-<div class="shipping-progress"><span id="shippingText"></span><div class="progress"><span id="progress"></span></div></div>
-<div class="cart-items" id="cartItems"></div>
-<div class="cart-bottom">
-<div class="promo"><input id="promo" placeholder="Promo code"><button id="applyPromo">APPLY</button></div>
-<div class="total-line"><span>Subtotal</span><span id="subtotal">₪0</span></div>
-<div class="total-line"><span>Shipping</span><span id="shipping">₪0</span></div>
-<div class="total-line"><span>Discount</span><span id="discount">₪0</span></div>
-<div class="total-line grand"><span>Total</span><span id="total">₪0</span></div>
-<button class="checkout" id="checkout">CONTINUE TO CHECKOUT →</button>
-<p style="font-size:9px;color:#999;text-align:center;margin-top:10px">Demo store · No real payments</p>
-</div></aside>
-
-<div class="modal-wrap" id="modalWrap"><div class="modal">
-<button class="modal-close" id="modalClose">×</button>
-<div class="gallery" id="gallery"></div>
-<div class="modal-copy"><div class="kicker" id="modalCategory"></div><h2 id="modalName"></h2>
-<p>Designed for everyday movement. A considered silhouette, premium-inspired style and comfortable fit.</p>
-<div class="modal-price" id="modalPrice"></div>
-<div class="option-title">SELECT COLOR</div><div class="colors" id="colors"></div>
-<div class="option-title">SELECT SIZE</div><div class="sizes" id="sizes"></div>
-<div class="option-title">QUANTITY</div><select id="modalQty" class="sort"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-<button class="btn modal-add" id="modalAdd">ADD TO BAG</button>
-</div></div></div>
-
-<section class="checkout-page" id="checkoutPage">
-<div class="checkout-top"><a class="logo" href="#">URBAN<span>VIBE.</span></a><button class="back" id="backShop">← BACK TO SHOPPING</button></div>
-<div class="checkout-grid">
-<div><div class="kicker">YOUR ORDER</div><h2>CHECKOUT</h2>
-<h3>CONTACT INFORMATION</h3>
-<form id="orderForm">
-<input class="field" type="text" placeholder="Full name" required>
-<input class="field" type="email" placeholder="Email address" required>
-<input class="field" type="tel" placeholder="Phone number" required>
-<h3>SHIPPING ADDRESS</h3>
-<input class="field" placeholder="Street and house number" required>
-<input class="field" placeholder="City" required>
-<input class="field" placeholder="Postal code">
-<h3>DELIVERY METHOD</h3>
-<select class="field" id="delivery"><option value="25">Standard delivery — ₪25</option><option value="45">Express delivery — ₪45</option><option value="0">Free delivery — ₪0</option></select>
-<button class="btn checkout-submit" type="submit">PLACE DEMO ORDER →</button>
-</form>
-<p style="font-size:10px;color:#888;margin-top:15px">This is a demonstration checkout. No payment or real order will be processed.</p>
-</div>
-<div class="checkout-summary"><h3>ORDER SUMMARY</h3><div id="checkoutItems"></div><div class="total-line"><span>Subtotal</span><span id="checkoutSubtotal"></span></div><div class="total-line"><span>Shipping</span><span id="checkoutShipping"></span></div><div class="total-line"><span>Discount</span><span id="checkoutDiscount"></span></div><div class="total-line grand"><span>Total</span><span id="checkoutTotal"></span></div></div>
+<section class="collection-band" id="story"><div class="collection-photo"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200" alt="Streetwear collection"></div><div class="collection-copy"><div class="eyebrow">A uniform for no one</div><h2>STYLE IS<br>PERSONAL.</h2><p>We believe the best style is the one you make your own. Strong shapes, everyday comfort and details that do the talking.</p><a class="cta" href="#shop">Find your fit ↗</a></div></section>
+<section class="category-section" id="categories"><div class="section-top"><div><div class="eyebrow">Find your direction</div><h2>THE EDITS.</h2></div><p>CURATED CATEGORIES</p></div><div class="category-grid">
+<a class="category-card" href="#shop" onclick="setCategory('T-Shirts')"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700" alt="Tees"><div><h3>Tees</h3><span>EVERYDAY ICONS ↗</span></div></a>
+<a class="category-card" href="#shop" onclick="setCategory('Hoodies')"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700" alt="Hoodies"><div><h3>Layers</h3><span>HOODIES & MORE ↗</span></div></a>
+<a class="category-card" href="#shop" onclick="setCategory('Jackets')"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700" alt="Outerwear"><div><h3>Outerwear</h3><span>OUTSIDE THE LINES ↗</span></div></a>
 </div></section>
+<section class="statement"><div class="eyebrow">A little less ordinary</div><h2>GOOD CLOTHES.<br>NO COMPROMISE.</h2><p>Built around the pieces you reach for again and again. Explore the collection and create your own uniform.</p></section>
+<section class="benefits"><div><b>01 / SHIPPING</b><p>Complimentary delivery over ₪399</p></div><div><b>02 / THE DETAILS</b><p>Thoughtful fits and everyday essentials</p></div><div><b>03 / YOUR STYLE</b><p>Find pieces that feel like you</p></div></section>
+<section class="newsletter"><div class="eyebrow">The good stuff, occasionally</div><h2>GET IN THE LOOP.</h2><p>New drops, fresh edits and a little inspiration.</p><form id="newsletter"><input type="email" required placeholder="Your email address"><button>JOIN US ↗</button></form></section>
+<footer><div class="footer-grid"><div><a class="brand" href="#" style="color:white">ATELIER<i>/</i>URBAN</a><p>Independent streetwear for your own point of view.</p></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#story">Our world</a></div><div><h4>CONTACT</h4><a href="mailto:hello@example.com">Get in touch</a><a href="#shop">Customer care</a></div></div><div class="footer-bottom">© 2026 ATELIER / URBAN — CONCEPT STORE</div></footer>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>YOUR BAG / <span id="bagCount">0</span></h2><button class="close" id="close">×</button></div><div class="cart-list" id="cartList"></div><div class="cart-foot"><div class="promo"><input id="promo" placeholder="Discount code"><button id="apply">APPLY</button></div><div class="total-row"><span>Subtotal</span><span id="subtotal">₪0</span></div><div class="total-row"><span>Shipping</span><span id="shipping">₪0</span></div><div class="total-row"><span>Discount</span><span id="discount">₪0</span></div><div class="total-row final"><span>Total</span><span id="total">₪0</span></div><button class="checkout" id="checkout">CHECKOUT / DEMO</button><p style="font-size:9px;color:#777;text-align:center;margin-top:9px">Demo store — no real payment is processed.</p></div></aside>
+<div class="modal-bg" id="modalBg"><div class="modal"><button class="modal-close" id="modalClose">×</button><div class="modal-gallery" id="modalGallery"></div><div class="modal-copy"><div class="eyebrow" id="modalCat"></div><h2 id="modalName"></h2><p>Designed for everyday movement. Relaxed proportions, considered details and an easy fit that works your way.</p><div class="modal-price" id="modalPrice"></div><div class="option-title">CHOOSE COLOUR</div><div class="colors" id="colors"></div><div class="option-title">CHOOSE SIZE</div><div class="sizes" id="sizes"></div><div class="option-title">QUANTITY</div><select class="sort" id="qty"><option>1</option><option>2</option><option>3</option><option>4</option></select><button class="cta modal-add" id="add">ADD TO BAG ↗</button></div></div></div>
 <div class="toast" id="toast"></div>
-
 <script>
-const products=[
-{id:1,name:"Essential Oversized Tee",cat:"T-Shirts",price:129,colors:[["Black","#171717"],["Sand","#d6c9b5"],["White","#eee"]],img:"photo-1521572163474-6864f9cf17ab"},
-{id:2,name:"Studio Graphic Tee",cat:"T-Shirts",price:149,colors:[["Black","#171717"],["White","#eee"]],img:"photo-1503342217505-b0a15ec3261c"},
-{id:3,name:"Core Heavyweight Tee",cat:"T-Shirts",price:139,colors:[["Grey","#aaa"],["Black","#171717"]],img:"photo-1529139574466-a303027c1d8b"},
-{id:4,name:"Urban Essential Hoodie",cat:"Hoodies",price:279,colors:[["Black","#171717"],["Grey","#aaa"]],img:"photo-1556821840-3a63f95609a7"},
-{id:5,name:"Minimal Signature Hoodie",cat:"Hoodies",price:299,colors:[["White","#eee"],["Black","#171717"]],img:"photo-1578681994506-b8f463449011"},
-{id:6,name:"Relaxed Fit Hoodie",cat:"Hoodies",price:269,colors:[["Grey","#aaa"],["Sand","#d6c9b5"]],img:"photo-1618354691373-d851c5c3a990"},
-{id:7,name:"Everyday Bomber",cat:"Jackets",price:399,colors:[["Black","#171717"],["Grey","#777"]],img:"photo-1551028719-00167b16eac5"},
-{id:8,name:"Modern Utility Jacket",cat:"Jackets",price:429,colors:[["Sand","#aaa"],["Black","#171717"]],img:"photo-1591047139829-d91aecb6caea"},
-{id:9,name:"Relaxed Cargo Pants",cat:"Pants",price:249,colors:[["Grey","#777"],["Black","#171717"]],img:"photo-1517438476312-10d79c077509"},
-{id:10,name:"Essential Wide Leg",cat:"Pants",price:229,colors:[["Black","#171717"],["Grey","#aaa"]],img:"photo-1473966968600-fa801b869a1a"},
-{id:11,name:"Street Runner",cat:"Sneakers",price:349,colors:[["Black","#171717"],["White","#eee"]],img:"photo-1542291026-7eec264c27ff"},
-{id:12,name:"Classic Everyday Sneaker",cat:"Sneakers",price:379,colors:[["White","#eee"],["Black","#171717"]],img:"photo-1549298916-b41d501d3772"}
-];
-const sizes=["XS","S","M","L","XL"];
-const $=id=>document.getElementById(id);
-const money=n=>"₪"+Math.round(n).toLocaleString("en-US");
-const image=(p,w=700)=>`https://images.unsplash.com/${p.img}?auto=format&fit=crop&w=${w}&q=85`;
-let category="All",query="",cart=[],favorites=[],current=null,chosenSize="M",chosenColor="",discountRate=0;
-
-try{cart=JSON.parse(localStorage.getItem("urban-cart")||"[]");favorites=JSON.parse(localStorage.getItem("urban-favs")||"[]")}catch(e){cart=[];favorites=[]}
-function save(){localStorage.setItem("urban-cart",JSON.stringify(cart));localStorage.setItem("urban-favs",JSON.stringify(favorites))}
-function renderProducts(){
-let list=products.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(query.toLowerCase()));
-let sort=$("sort").value;
-if(sort==="low")list.sort((a,b)=>a.price-b.price);
-if(sort==="high")list.sort((a,b)=>b.price-a.price);
-if(sort==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
-$("results").textContent=list.length+" PRODUCTS";
-$("products").innerHTML=list.map(p=>`
-<article class="product"><div class="photo" onclick="openProduct(${p.id})">
-<img src="${image(p)}" alt="${p.name}" loading="lazy"><span class="tag">NEW ARRIVAL</span>
-<button class="heart ${favorites.includes(p.id)?"selected":""}" onclick="event.stopPropagation();toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button>
-<button class="quick" onclick="event.stopPropagation();openProduct(${p.id})">VIEW PRODUCT +</button>
-</div><div class="product-info"><h3>${p.name}</h3><p class="category">${p.cat}</p><p class="price">${money(p.price)}</p>
-<div class="swatches">${p.colors.map(c=>`<span class="swatch" style="background:${c[1]}" title="${c[0]}"></span>`).join("")}</div></div></article>`).join("")||'<p class="empty">No products found.</p>';
+const P=[
+["01","Everyday Boxy Tee","T-Shirts",139,"photo-1521572163474-6864f9cf17ab",["Black","White","Stone"],"BESTSELLER"],
+["02","After Hours Graphic Tee","T-Shirts",159,"photo-1503342217505-b0a15ec3261c",["Black","White"],"NEW"],
+["03","Heavyweight Studio Tee","T-Shirts",149,"photo-1529139574466-a303027c1d8b",["Black","Grey"],""],
+["04","Essential Long Sleeve","T-Shirts",169,"photo-1618354691373-d851c5c3a990",["White","Black"],"NEW"],
+["05","Archive Print Tee","T-Shirts",159,"photo-1503342217505-b0a15ec3261c",["Black","Sand"],""],
+["06","Relaxed Washed Tee","T-Shirts",145,"photo-1529139574466-a303027c1d8b",["Stone","Black"],""],
+["07","Studio Zip Hoodie","Hoodies",329,"photo-1556821840-3a63f95609a7",["Grey","Black"],"BESTSELLER"],
+["08","Heavyweight Core Hoodie","Hoodies",299,"photo-1578681994506-b8f463449011",["Black","Cream"],"NEW"],
+["09","Oversized Club Hoodie","Hoodies",319,"photo-1618354691373-d851c5c3a990",["Grey","Black"],""],
+["10","Minimal Pullover","Hoodies",279,"photo-1556821840-3a63f95609a7",["Cream","Black"],""],
+["11","City Bomber Jacket","Jackets",459,"photo-1551028719-00167b16eac5",["Black","Olive"],"LIMITED"],
+["12","Utility Field Jacket","Jackets",489,"photo-1591047139829-d91aecb6caea",["Olive","Black"],"NEW"],
+["13","Everyday Overshirt","Jackets",359,"photo-1598033129183-c4f50c736f10",["Sand","Black"],""],
+["14","Track Shell Jacket","Jackets",399,"photo-1529139574466-a303027c1d8b",["Black","Grey"],""],
+["15","Wide Leg Uniform Pant","Pants",289,"photo-1473966968600-fa801b869a1a",["Black","Stone"],"BESTSELLER"],
+["16","Relaxed Cargo Pant","Pants",319,"photo-1517438476312-10d79c077509",["Olive","Black"],"NEW"],
+["17","Everyday Straight Denim","Pants",299,"photo-1542272604-787c3835535d",["Blue","Black"],""],
+["18","Parachute Utility Pant","Pants",329,"photo-1517438476312-10d79c077509",["Black","Grey"],""],
+["19","City Runner Sneaker","Sneakers",429,"photo-1542291026-7eec264c27ff",["Red","Black"],"NEW"],
+["20","Mono Leather Sneaker","Sneakers",459,"photo-1549298916-b41d501d3772",["White","Black"],""],
+["21","Retro Court Low","Sneakers",399,"photo- sneaker",["White","Green"],""],
+["22","Everyday Crossbody","Accessories",189,"photo-1553062407-98eeb64c6a62",["Black","Stone"],"NEW"],
+["23","Rib Knit Beanie","Accessories",99,"photo-1576871337622-98d48d1cf531",["Black","Grey"],""],
+["24","Utility Shoulder Bag","Accessories",219,"photo-1548036328-c9fa89d128fa",["Black","Olive"],""]
+].map((x,i)=>({id:i+1,name:x[1],cat:x[2],price:x[3],img:x[4],colors:x[5],tag:x[6]}));
+const colorMap={Black:"#171717",White:"#f4f1eb",Stone:"#b9b1a3",Grey:"#92928e",Cream:"#e7e0d3",Olive:"#59604b",Sand:"#cbb99d",Blue:"#526b87",Red:"#bc3d32",Green:"#647d58"};
+const $=id=>document.getElementById(id),money=n=>"₪"+Math.round(n).toLocaleString("en-US"),pic=(p,w=750)=>p.img==="photo- sneaker"?"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w="+w:p.img.startsWith("photo-")?"https://images.unsplash.com/"+p.img+"?auto=format&fit=crop&w="+w+"&q=85":p.img;
+let cat="All",query="",current=null,size="M",color="",rate=0,cart=[],favs=[];
+try{cart=JSON.parse(localStorage.getItem("atelier-cart")||"[]");favs=JSON.parse(localStorage.getItem("atelier-favs")||"[]")}catch(e){}
+const save=()=>{localStorage.setItem("atelier-cart",JSON.stringify(cart));localStorage.setItem("atelier-favs",JSON.stringify(favs))};
+const categories=["All","T-Shirts","Hoodies","Jackets","Pants","Sneakers","Accessories"];
+$("filters").innerHTML=categories.map(c=>`<button class="filter ${c==="All"?"active":""}" data-cat="${c}">${c==="T-Shirts"?"Tees":c}</button>`).join("");
+function render(){
+let a=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(query.toLowerCase()));
+if($("sort").value==="low")a.sort((x,y)=>x.price-y.price);if($("sort").value==="high")a.sort((x,y)=>y.price-x.price);if($("sort").value==="az")a.sort((x,y)=>x.name.localeCompare(y.name));
+$("results").textContent=a.length+" PIECES";
+$("products").innerHTML=a.map(p=>`<article class="product"><div class="product-photo" onclick="openProduct(${p.id})"><img loading="lazy" src="${pic(p)}" alt="${p.name}">${p.tag?`<span class="product-label">${p.tag}</span>`:""}<button class="heart ${favs.includes(p.id)?"on":""}" onclick="event.stopPropagation();favorite(${p.id})">${favs.includes(p.id)?"♥":"♡"}</button><button class="quick" onclick="event.stopPropagation();openProduct(${p.id})">QUICK VIEW / SELECT OPTIONS</button></div><div class="product-meta"><div><h3>${p.name}</h3><small>${p.cat}</small></div><span class="product-price">${money(p.price)}</span></div><div class="dots">${p.colors.map(c=>`<span class="dot" title="${c}" style="background:${colorMap[c]||"#aaa"}"></span>`).join("")}</div></article>`).join("")||"<p>No pieces found.</p>";
 }
-function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();renderProducts();showToast(favorites.includes(id)?"Added to wishlist":"Removed from wishlist")}
-function openProduct(id){
-current=products.find(p=>p.id===id);chosenSize="M";chosenColor=current.colors[0][0];
-$("modalName").textContent=current.name;$("modalCategory").textContent=current.cat;$("modalPrice").textContent=money(current.price);
-$("gallery").innerHTML=[0,1].map((n)=>`<img src="${image(current,n?900:700)}" alt="${current.name}">`).join("");
-$("colors").innerHTML=current.colors.map(c=>`<button class="color-choice ${c[0]===chosenColor?"active":""}" style="background:${c[1]}" title="${c[0]}" data-color="${c[0]}"></button>`).join("");
-$("sizes").innerHTML=sizes.map(s=>`<button class="size ${s==="M"?"active":""}" data-size="${s}">${s}</button>`).join("");
-$("modalQty").value="1";updateModalButton();$("modalWrap").classList.add("show");
-$("colors").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosenColor=b.dataset.color;$("colors").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b))});
-$("sizes").querySelectorAll("button").forEach(b=>b.onclick=()=>{chosenSize=b.dataset.size;$("sizes").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b))});
-}
-function updateModalButton(){if(current)$("modalAdd").textContent=`ADD TO BAG — ${money(current.price*Number($("modalQty").value))}`}
-$("modalQty").onchange=updateModalButton;
-function addToCart(id,size,color,qty){
-const found=cart.find(x=>x.id===id&&x.size===size&&x.color===color);
-if(found)found.qty+=qty;else cart.push({id,size,color,qty});
-save();renderCart();showToast("Added to your bag");
-}
-function removeItem(id,size,color){cart=cart.filter(x=>!(x.id===id&&x.size===size&&x.color===color));save();renderCart()}
-function changeQty(id,size,color,amount){
-const item=cart.find(x=>x.id===id&&x.size===size&&x.color===color);
-if(item){item.qty+=amount;if(item.qty<1)removeItem(id,size,color);else{save();renderCart()}}
-}
-function subtotal(){return cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0)}
-function shipping(){return subtotal()===0?0:subtotal()>=399?0:25}
-function discount(){return subtotal()*discountRate}
-function total(){return subtotal()+shipping()-discount()}
-function renderCart(){
-$("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
-$("cartItems").innerHTML=cart.length?cart.map(x=>{
-const p=products.find(y=>y.id===x.id);
-return `<div class="cart-item"><img src="${image(p,200)}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><p>${money(p.price)} · ${x.color} · Size ${x.size}</p><div class="qty"><button onclick="changeQty(${x.id},'${x.size}','${x.color}',-1)">−</button><span>${x.qty}</span><button onclick="changeQty(${x.id},'${x.size}','${x.color}',1)">+</button></div><button class="remove" onclick="removeItem(${x.id},'${x.size}','${x.color}')">REMOVE</button></div></div>`;
-}).join(""):'<div class="empty">Your bag is waiting for something special.</div>';
-$("subtotal").textContent=money(subtotal());$("shipping").textContent=shipping()?money(shipping()):(subtotal()?"FREE":"₪0");$("discount").textContent=money(discount());$("total").textContent=money(total());
-$("shippingText").textContent=subtotal()>=399?"You unlocked complimentary shipping!":`You are ${money(399-subtotal())} away from free shipping.`;
-$("progress").style.width=Math.min(100,subtotal()/399*100)+"%";
-}
-function openCart(){$("drawer").classList.add("show");$("overlay").classList.add("show")}
-function closeCart(){$("drawer").classList.remove("show");$("overlay").classList.remove("show")}
-function showToast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
-function showCheckout(){
-if(!cart.length){showToast("Your bag is empty");return}
-closeCart();
-$("checkoutItems").innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<p>${p.name} · ${x.color} · ${x.size} × ${x.qty}<br><strong>${money(p.price*x.qty)}</strong></p>`}).join("");
-$("checkoutSubtotal").textContent=money(subtotal());$("checkoutShipping").textContent=money(shipping());$("checkoutDiscount").textContent=money(discount());$("checkoutTotal").textContent=money(total());
-$("checkoutPage").classList.add("show");window.scrollTo(0,0);
-}
-document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts()});
-$("search").oninput=e=>{query=e.target.value;renderProducts()};
-$("sort").onchange=renderProducts;
-$("searchBtn").onclick=()=>{$("search").scrollIntoView({behavior:"smooth",block:"center"});$("search").focus()};
-$("bagBtn").onclick=openCart;$("close").onclick=closeCart;$("overlay").onclick=closeCart;
-$("modalClose").onclick=()=>$("modalWrap").classList.remove("show");
-$("modalWrap").onclick=e=>{if(e.target===$("modalWrap"))$("modalWrap").classList.remove("show")};
-$("modalAdd").onclick=()=>{if(!current)return;addToCart(current.id,chosenSize,chosenColor,Number($("modalQty").value));$("modalWrap").classList.remove("show");openCart()};
-$("applyPromo").onclick=()=>{let code=$("promo").value.trim().toUpperCase();if(code==="URBAN10"){discountRate=.10;showToast("10% discount applied")}else{discountRate=0;showToast("Try code URBAN10")}renderCart()};
-$("checkout").onclick=showCheckout;
-$("backShop").onclick=()=>{$("checkoutPage").classList.remove("show");window.scrollTo(0,0)};
-$("delivery").onchange=()=>{$("checkoutShipping").textContent=money(Number($("delivery").value));$("checkoutTotal").textContent=money(subtotal()+Number($("delivery").value)-discount())};
-$("orderForm").onsubmit=e=>{e.preventDefault();showToast("Demo order completed! No payment was taken.");cart=[];discountRate=0;save();renderCart();$("checkoutPage").classList.remove("show");window.scrollTo(0,0)};
-$("wishlistBtn").onclick=()=>{
-if(!favorites.length){showToast("Your wishlist is empty");return}
-category="All";query="";$("search").value="";
-document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.dataset.cat==="All"));
-$("products").innerHTML=products.filter(p=>favorites.includes(p.id)).map(p=>`<article class="product"><div class="photo" onclick="openProduct(${p.id})"><img src="${image(p)}" alt="${p.name}"><button class="heart selected" onclick="event.stopPropagation();toggleFavorite(${p.id})">♥</button></div><div class="product-info"><h3>${p.name}</h3><p class="category">${p.cat}</p><p class="price">${money(p.price)}</p></div></article>`).join("");
-$("results").textContent=favorites.length+" SAVED ITEMS";$("shop").scrollIntoView({behavior:"smooth"});
-};
-$("menu").onclick=()=>$("nav").classList.toggle("open");
-document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>$("nav").classList.remove("open"));
-$("newsletter").onsubmit=e=>{e.preventDefault();showToast("Thank you for joining URBAN VIBE!");e.target.reset()};
-renderProducts();renderCart();
+function favorite(id){favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render();toast(favs.includes(id)?"Saved to your edit":"Removed from saved")}
+function setCategory(c){cat=c;$("filters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.cat===c));render()}
+$("filters").onclick=e=>{let b=e.target.closest("button");if(b)setCategory(b.dataset.cat)};
+function openProduct(id){current=P.find(p=>p.id===id);size="M";color=current.colors[0];$("modalCat").textContent=current.cat;$("modalName").textContent=current.name;$("modalPrice").textContent=money(current.price);$("modalGallery").innerHTML=[pic(current,900),pic(current,700)].map((src,i)=>`<img src="${src}" alt="${current.name} view ${i+1}">`).join("");$("colors").innerHTML=current.colors.map(c=>`<button class="color ${c===color?"active":""}" title="${c}" data-color="${c}" style="background:${colorMap[c]||"#aaa"}"></button>`).join("");$("sizes").innerHTML=["XS","S","M","L","XL","XXL"].map(s=>`<button class="size ${s===size?"active":""}" data-size="${s}">${s}</button>`).join("");$("modalBg").classList.add("show");$("colors").onclick=e=>{let b=e.target.closest("button");if(!b)return;color=b.dataset.color;$("colors").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b))};$("sizes").onclick=e=>{let b=e.target.closest("button");if(!b)return;size=b.dataset.size;$("sizes").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b))}}
+function subtotal(){return cart.reduce((s,x)=>s+P.find(p=>p.id===x.id).price*x.qty,0)}function ship(){return subtotal()===0||subtotal()>=399?0:25}function discount(){return subtotal()*rate}
+function add(id,s,c,q){let f=cart.find(x=>x.id===id&&x.size===s&&x.color===c);if(f)f.qty+=q;else cart.push({id,size:s,color:c,qty:q});save();renderCart();toast("Added to bag")}
+function remove(id,s,c){cart=cart.filter(x=>!(x.id===id&&x.size===s&&x.color===c));save();renderCart()}
+function change(id,s,c,d){let x=cart.find(x=>x.id===id&&x.size===s&&x.color===c);if(!x)return;x.qty+=d;if(x.qty<1)remove(id,s,c);else{save();renderCart()}}
+function renderCart(){let n=cart.reduce((s,x)=>s+x.qty,0);$("count").textContent=n;$("bagCount").textContent=n;$("cartList").innerHTML=cart.length?cart.map(x=>{let p=P.find(p=>p.id===x.id);return `<div class="cart-item"><img src="${pic(p,220)}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><p>${x.color} / ${x.size} · ${money(p.price)}</p><div class="qty"><button onclick="change(${x.id},'${x.size}','${x.color}',-1)">−</button>${x.qty}<button onclick="change(${x.id},'${x.size}','${x.color}',1)">+</button></div><button class="remove" onclick="remove(${x.id},'${x.size}','${x.color}')">REMOVE</button></div></div>`}).join(""):'<div style="text-align:center;padding:55px 10px;color:#777;font-size:12px">Your bag is currently empty.</div>';$("subtotal").textContent=money(subtotal());$("shipping").textContent=ship()?money(ship()):(subtotal()?"FREE":"₪0");$("discount").textContent=money(discount());$("total").textContent=money(subtotal()+ship()-discount())}
+function openBag(){$("drawer").classList.add("show");$("shade").classList.add("show")}function closeBag(){$("drawer").classList.remove("show");$("shade").classList.remove("show")}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(window.tt);window.tt=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+$("bagBtn").onclick=openBag;$("close").onclick=closeBag;$("shade").onclick=closeBag;$("modalClose").onclick=()=>$("modalBg").classList.remove("show");$("modalBg").onclick=e=>{if(e.target===$("modalBg"))$("modalBg").classList.remove("show")};
+$("add").onclick=()=>{add(current.id,size,color,Number($("qty").value));$("modalBg").classList.remove("show");openBag()};
+$("search").oninput=e=>{query=e.target.value;render()};$("sort").onchange=render;
+$("apply").onclick=()=>{if($("promo").value.trim().toUpperCase()==="URBAN10"){rate=.1;toast("10% discount applied")}else toast("Try code URBAN10");renderCart()};
+$("checkout").onclick=()=>toast(cart.length?"Checkout demo only — connect a payment provider for real orders":"Your bag is empty");
+$("wishTop").onclick=()=>{if(!favs.length){toast("Your saved edit is empty");return}cat="All";query="";$("search").value="";$("filters").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.cat==="All"));let old=P.filter(p=>favs.includes(p.id));$("products").innerHTML=old.map(p=>`<article class="product"><div class="product-photo" onclick="openProduct(${p.id})"><img src="${pic(p)}" alt="${p.name}"><button class="heart on" onclick="event.stopPropagation();favorite(${p.id})">♥</button></div><div class="product-meta"><div><h3>${p.name}</h3><small>${p.cat}</small></div><span class="product-price">${money(p.price)}</span></div></article>`).join("");$("results").textContent=old.length+" SAVED PIECES";$("shop").scrollIntoView({behavior:"smooth"})};
+$("menu").onclick=()=>$("nav").classList.toggle("open");document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>$("nav").classList.remove("open"));
+$("newsletter").onsubmit=e=>{e.preventDefault();toast("You're on the list — thank you!");e.target.reset()};
+render();renderCart();
 </script>
-</body>
-</html>
+</body></html>
