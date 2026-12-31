@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URBAN VIBE — New Era Streetwear</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+  --black:#111;
+  --white:#fff;
+  --gray:#777;
+  --line:#e9e9e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--black);
+  background:#fff;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.announcement{
+  background:#111;color:#fff;text-align:center;
+  padding:10px;font-size:10px;letter-spacing:2px;
+}
+header{
+  height:76px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;position:sticky;top:0;z-index:20;
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-family:'Oswald',sans-serif;font-size:27px;
+  font-weight:700;letter-spacing:2px;
+}
+.logo span{font-weight:400}
+.nav{display:flex;gap:35px;font-size:12px;font-weight:600}
+.nav a{transition:.25s}
+.nav a:hover{opacity:.5}
+.header-actions{display:flex;align-items:center;gap:20px}
+.action{
+  border:0;background:none;font-size:12px;
+  font-weight:600;position:relative;
+}
+.cart-count{
+  background:#111;color:white;border-radius:50%;
+  width:17px;height:17px;display:inline-grid;
+  place-items:center;font-size:9px;margin-left:3px;
+}
+.menu-toggle{display:none}
+.hero{
+  min-height:650px;height:78vh;max-height:850px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.52),rgba(0,0,0,.03)),
+  url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=2000') center 45%/cover;
+  display:flex;align-items:center;padding:8%;
+  color:white;
+}
+.hero-content{max-width:600px;animation:rise .9s ease both}
+.eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:22px}
+.hero h1{
+  font-family:'Oswald',sans-serif;font-size:clamp(65px,10vw,125px);
+  line-height:.91;letter-spacing:-3px;font-weight:600;
+}
+.hero p{font-size:14px;margin:25px 0 32px;color:#eee}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:16px 28px;background:#fff;color:#111;
+  border:1px solid #fff;font-size:10px;font-weight:700;
+  letter-spacing:2px;transition:.3s;
+}
+.btn:hover{background:transparent;color:#fff}
+.section{padding:95px 6%}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;margin-bottom:35px;
+}
+.section-head h2{
+  font-family:'Oswald',sans-serif;font-size:42px;
+  font-weight:500;letter-spacing:-1px;
+}
+.section-head p{font-size:11px;color:var(--gray);letter-spacing:1px}
+.categories{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px
+}
+.filter{
+  border:1px solid #ddd;background:#fff;padding:11px 19px;
+  font-size:10px;letter-spacing:1px;transition:.2s;
+}
+.filter.active,.filter:hover{background:#111;color:white;border-color:#111}
+.products{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 15px;
+}
+.product{min-width:0;animation:rise .5s ease both}
+.product-image{position:relative;overflow:hidden;background:#f4f4f4;aspect-ratio:3/4}
+.product-image img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.product:hover .product-image img{transform:scale(1.055)}
+.product-tag{
+  position:absolute;top:13px;left:12px;
+  background:white;padding:7px 10px;font-size:9px;letter-spacing:1px;
+}
+.quick-add{
+  position:absolute;bottom:12px;left:12px;right:12px;
+  padding:13px;background:white;border:0;
+  font-size:10px;letter-spacing:1px;font-weight:700;
+  opacity:0;transform:translateY(8px);transition:.3s;
+}
+.product:hover .quick-add{opacity:1;transform:translateY(0)}
+.product-info{padding:15px 2px}
+.product-info h3{font-size:12px;font-weight:600}
+.product-info p{font-size:11px;color:var(--gray);margin-top:7px}
+.price{font-weight:700;color:#111!important}
+.editorial{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:480px;background:#f3f2ef;
+}
+.editorial-image{
+  background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200') center/cover;
+  min-height:450px;
+}
+.editorial-text{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:10%;
+}
+.editorial-text h2{
+  font-family:'Oswald',sans-serif;font-size:clamp(40px,5vw,70px);
+  line-height:1.05;margin:15px 0;
+}
+.editorial-text p{font-size:13px;color:#666;line-height:1.8;margin-bottom:25px}
+.dark-btn{background:#111;color:white;border-color:#111;width:max-content}
+.dark-btn:hover{background:transparent;color:#111}
+.newsletter{text-align:center;background:#f7f7f7;padding:85px 20px}
+.newsletter h2{font-family:'Oswald',sans-serif;font-size:40px}
+.newsletter p{font-size:12px;color:#777;margin:12px}
+.newsletter form{display:flex;max-width:410px;margin:25px auto 0}
+.newsletter input{flex:1;min-width:0;padding:15px;border:1px solid #ddd;background:white;outline:none}
+.newsletter button{background:#111;color:#fff;border:0;padding:0 20px;font-size:10px;letter-spacing:1px}
+footer{
+  background:#111;color:white;padding:55px 6% 25px;
+}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.footer-brand{max-width:300px}
+.footer-brand p{font-size:11px;color:#999;line-height:1.8;margin-top:15px}
+.footer-links{display:flex;gap:65px}
+.footer-links h4{font-size:10px;letter-spacing:2px;margin-bottom:18px}
+.footer-links a{display:block;font-size:11px;color:#aaa;margin:12px 0}
+.footer-bottom{border-top:1px solid #333;margin-top:45px;padding-top:20px;color:#888;font-size:10px}
+.overlay{
+  position:fixed;inset:0;background:#0007;z-index:40;
+  opacity:0;visibility:hidden;transition:.3s;
+}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;right:0;top:0;width:min(420px,100%);
+  height:100%;background:white;z-index:41;padding:28px;
+  transform:translateX(100%);transition:.35s;
+  display:flex;flex-direction:column;
+}
+.drawer.show{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid #eee}
+.drawer-head h2{font-family:'Oswald';font-size:25px}
+.close{border:0;background:none;font-size:25px}
+.cart-items{overflow:auto;flex:1;padding:15px 0}
+.cart-item{display:flex;gap:15px;padding:13px 0;border-bottom:1px solid #eee}
+.cart-item img{width:75px;height:95px;object-fit:cover}
+.cart-item h4{font-size:12px;margin:5px 0}
+.cart-item p{font-size:11px;color:#777}
+.remove{border:0;background:none;text-decoration:underline;font-size:10px;margin-top:12px}
+.cart-footer{border-top:1px solid #eee;padding-top:20px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:18px;font-size:13px}
+.checkout{width:100%;padding:17px;background:#111;color:#fff;border:0;font-size:11px;letter-spacing:2px}
+.empty{text-align:center;color:#888;font-size:13px;margin-top:50px}
+.search-box{display:flex;gap:10px;align-items:center}
+.search-box input{border:0;border-bottom:1px solid #aaa;padding:10px;width:150px;outline:none}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  background:#111;color:white;padding:14px 22px;font-size:11px;
+  opacity:0;transition:.3s;z-index:60;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){
+  header{height:65px;padding:0 5%}
+  .nav{display:none;position:absolute;top:65px;left:0;right:0;background:white;padding:25px;flex-direction:column;gap:22px;border-bottom:1px solid #eee}
+  .nav.open{display:flex}
+  .menu-toggle{display:block}
+  .search-box{display:none}
+  .hero{height:70vh;min-height:520px}
+  .section{padding:65px 5%}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+  .quick-add{opacity:1;transform:none}
+  .editorial{grid-template-columns:1fr}
+  .editorial-image{min-height:360px}
+  .editorial-text{padding:55px 8%}
+  .section-head h2{font-size:34px}
+  .footer-links{gap:35px}
+}
+@media(max-width:420px){
+  .hero h1{font-size:65px}
+  .header-actions{gap:12px}
+  .logo{font-size:23px}
+  .footer-links{gap:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="announcement">COMPLIMENTARY SHIPPING ON ORDERS OVER ₪399</div>
+
+<header>
+  <button class="action menu-toggle" id="menuToggle">☰</button>
+  <a href="#" class="logo">URBAN<span>VIBE.</span></a>
+  <nav class="nav" id="nav">
+    <a href="#shop">SHOP</a>
+    <a href="#collections">COLLECTIONS</a>
+    <a href="#about">OUR STORY</a>
+  </nav>
+  <div class="header-actions">
+    <div class="search-box">
+      <input id="searchInput" placeholder="Search products..." aria-label="Search products">
+    </div>
+    <button class="action" id="cartOpen">BAG <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">THE NEW STANDARD · 2026 COLLECTION</div>
+    <h1>DEFINE<br>YOUR<br>STYLE.</h1>
+    <p>Designed for the ones who move differently.</p>
+    <a href="#shop" class="btn">DISCOVER THE COLLECTION →</a>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-head">
+    <div>
+      <p>CURATED FOR EVERYDAY</p>
+      <h2>NEW ARRIVALS</h2>
+    </div>
+    <p id="resultCount">12 PRODUCTS</p>
+  </div>
+  <div class="categories">
+    <button class="filter active" data-category="All">ALL</button>
+    <button class="filter" data-category="T-Shirts">T-SHIRTS</button>
+    <button class="filter" data-category="Hoodies">HOODIES</button>
+    <button class="filter" data-category="Jackets">JACKETS</button>
+    <button class="filter" data-category="Pants">PANTS</button>
+    <button class="filter" data-category="Sneakers">SNEAKERS</button>
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="editorial" id="collections">
+  <div class="editorial-image"></div>
+  <div class="editorial-text">
+    <p class="eyebrow">BEYOND THE ORDINARY</p>
+    <h2>LESS NOISE.<br>MORE STYLE.</h2>
+    <p>Thoughtful essentials. Timeless silhouettes. A new perspective on everyday streetwear.</p>
+    <a href="#shop" class="btn dark-btn">EXPLORE OUR WORLD →</a>
+  </div>
+</section>
+
+<section class="newsletter" id="about">
+  <p class="eyebrow">STAY IN THE LOOP</p>
+  <h2>GET THE LATEST.</h2>
+  <p>Discover new drops, collections and inspiration.</p>
+  <form id="newsletterForm">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">SUBSCRIBE →</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">URBAN<span>VIBE.</span></a>
+      <p>Modern essentials for a generation that creates its own direction.</p>
+    </div>
+    <div class="footer-links">
+      <div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#collections">Collections</a></div>
+      <div><h4>INFO</h4><a href="#about">About us</a><a href="mailto:hello@urbanvibe.example">Contact</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 URBAN VIBE. CONCEPT STORE · DEMO WEBSITE</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h2>YOUR BAG</h2>
+    <button class="close" id="cartClose" aria-label="Close cart">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="total"><span>SUBTOTAL</span><span id="cartTotal">₪0</span></div>
+    <button class="checkout" id="checkout">CONTINUE SHOPPING</button>
+    <p style="font-size:10px;color:#888;margin-top:12px">Demo store. No real payments are processed.</p>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+ {id:1,name:"Essential Oversized Tee",category:"T-Shirts",price:129,image:"photo-1521572163474-6864f9cf17ab"},
+ {id:2,name:"Studio Graphic Tee",category:"T-Shirts",price:149,image:"photo-1503342217505-b0a15ec3261c"},
+ {id:3,name:"Core Heavyweight Tee",category:"T-Shirts",price:139,image:"photo-1529139574466-a303027c1d8b"},
+ {id:4,name:"Urban Essential Hoodie",category:"Hoodies",price:279,image:"photo-1556821840-3a63f95609a7"},
+ {id:5,name:"Minimal Signature Hoodie",category:"Hoodies",price:299,image:"photo-1578681994506-b8f463449011"},
+ {id:6,name:"Relaxed Fit Hoodie",category:"Hoodies",price:269,image:"photo-1618354691373-d851c5c3a990"},
+ {id:7,name:"Everyday Bomber",category:"Jackets",price:399,image:"photo-1551028719-00167b16eac5"},
+ {id:8,name:"Modern Utility Jacket",category:"Jackets",price:429,image:"photo-1591047139829-d91aecb6caea"},
+ {id:9,name:"Relaxed Cargo Pants",category:"Pants",price:249,image:"photo-1517438476312-10d79c077509"},
+ {id:10,name:"Essential Wide Leg",category:"Pants",price:229,image:"photo-1473966968600-fa801b869a1a"},
+ {id:11,name:"Street Runner",category:"Sneakers",price:349,image:"photo-1542291026-7eec264c27ff"},
+ {id:12,name:"Classic Everyday Sneaker",category:"Sneakers",price:379,image:"photo-1549298916-b41d501d3772"}
+];
+
+let cart=[];
+let activeCategory="All";
+let searchTerm="";
+
+const productsEl=document.getElementById("products");
+const money=n=>"₪"+n.toLocaleString("en-US");
+
+function renderProducts(){
+ const filtered=products.filter(p=>
+  (activeCategory==="All"||p.category===activeCategory)&&
+  p.name.toLowerCase().includes(searchTerm.toLowerCase())
+ );
+ document.getElementById("resultCount").textContent=filtered.length+" PRODUCTS";
+ productsEl.innerHTML=filtered.map(p=>`
+  <article class="product">
+   <div class="product-image">
+    <img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=650&q=85" alt="${p.name}" loading="lazy">
+    <span class="product-tag">NEW ARRIVAL</span>
+    <button class="quick-add" onclick="addToCart(${p.id})">ADD TO BAG +</button>
+   </div>
+   <div class="product-info">
+    <h3>${p.name}</h3>
+    <p>${p.category}</p>
+    <p class="price">${money(p.price)}</p>
+   </div>
+  </article>
+ `).join("");
+}
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ renderCart();
+ showToast("Added to your bag");
+}
+function removeFromCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ renderCart();
+}
+function renderCart(){
+ const count=cart.reduce((sum,x)=>sum+x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ const el=document.getElementById("cartItems");
+ if(!cart.length){
+  el.innerHTML='<div class="empty">Your bag is currently empty.</div>';
+ }else{
+  el.innerHTML=cart.map(item=>{
+   const p=products.find(x=>x.id===item.id);
+   return `<div class="cart-item">
+    <img src="https://images.unsplash.com/${p.image}?auto=format&fit=crop&w=200&q=75" alt="">
+    <div><h4>${p.name}</h4><p>${money(p.price)} · Qty ${item.qty}</p>
+    <button class="remove" onclick="removeFromCart(${p.id})">REMOVE</button></div>
+   </div>`;
+  }).join("");
+ }
+ const total=cart.reduce((sum,x)=>sum+products.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function openCart(){
+ document.getElementById("drawer").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("drawer").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+}
+let toastTimer;
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;toast.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  activeCategory=btn.dataset.category;
+  renderProducts();
+ });
+});
+document.getElementById("searchInput").addEventListener("input",e=>{
+ searchTerm=e.target.value;renderProducts();
+});
+document.getElementById("cartOpen").addEventListener("click",openCart);
+document.getElementById("cartClose").addEventListener("click",closeCart);
+document.getElementById("overlay").addEventListener("click",closeCart);
+document.getElementById("checkout").addEventListener("click",()=>{
+ closeCart();showToast("Thanks for exploring URBAN VIBE!");
+});
+document.getElementById("menuToggle").addEventListener("click",()=>{
+ document.getElementById("nav").classList.toggle("open");
+});
+document.querySelectorAll(".nav a").forEach(a=>{
+ a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open"));
+});
+document.getElementById("newsletterForm").addEventListener("submit",e=>{
+ e.preventDefault();showToast("Thanks for subscribing!");
+ e.target.reset();
+});
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
